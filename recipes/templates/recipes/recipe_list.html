@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рецепты</title>
+</head>
+<body>
+    <h1>Список рецептов</h1>
+    <a href="{% url 'add_recipe' %}"><button>Добавить рецепт</button></a>
+    <ul>
+        {% for recipe in recipes %}
+            <li>
+                <h2>{{ recipe.title }}</h2>
+                <p><strong>Описание:</strong> {{ recipe.description }}</p>
+                <p><strong>Ингредиенты:</strong><br>{{ recipe.ingredients|linebreaksbr }}</p>
+                <p><strong>Инструкции:</strong><br>{{ recipe.instructions|linebreaksbr }}</p>
+            </li>
+        {% empty %}
+            <li>Рецептов пока нет.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
